@@ -1,0 +1,151 @@
+body {
+    margin: 0;
+    background-image: url("https://wallpaperaccess.com/full/234994.jpg");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    height: 100vh;
+    overflow: hidden;
+}
+
+
+
+/* Top Bar */
+
+.topbar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    padding: 10px 20px;
+    box-sizing: border-box;
+
+    background: rgba(20,20,40,.85);
+    border-bottom: 2px solid #4da6ff;
+}
+
+
+.os-name,
+.time {
+    color:white;
+    font-family:"Lucida Console";
+    margin:0;
+}
+
+
+
+/* Minimized Button */
+
+.open-button {
+    display:none;
+
+    background:rgba(77,166,255,.3);
+    color:white;
+
+    border:1px solid #4da6ff;
+    border-radius:8px;
+
+    padding:5px 12px;
+
+    cursor:pointer;
+    font-family:"Lucida Console";
+}
+
+
+
+/* Window */
+
+.window {
+
+    position:absolute;
+
+    top:0;
+    left:0;
+
+    width:500px;
+
+    padding:20px;
+
+    background:rgba(20,20,40,.8);
+
+    border:2px solid #4da6ff;
+
+    border-radius:20px;
+
+    color:white;
+
+    text-align:center;
+}
+
+
+
+/* Window Header */
+
+.window-header {
+
+    cursor:move;
+
+    display:flex;
+
+    justify-content:space-between;
+
+    align-items:center;
+
+}
+
+
+
+.drag-icon {
+
+    width:30px;
+    height:30px;
+
+}
+
+
+
+.window-title {
+
+    font-family:"Lucida Console";
+
+}
+
+
+
+.close-button {
+
+    cursor:pointer;
+
+    width:20px;
+    height:20px;
+
+}
+
+
+
+/* Text */
+
+.main-title {
+
+    font-family:"Lucida Console";
+
+}
+
+
+.subtitle {
+
+    font-family:"Lucida Console";
+
+}
+
+
+.description {
+
+    font-family:"Lucida Console";
+
+}
