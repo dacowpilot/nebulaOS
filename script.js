@@ -9,41 +9,39 @@ let selectedIcon = null;
 let galaxyNotes = [
 
     {
-        title: "Welcome",
-        date: "07/24/2026",
-        content: `
+        title:"Welcome",
+        date:"07/24/2026",
+        content:`
             <h2>Welcome to Galaxy Notes</h2>
 
             <p contenteditable="true">
             This is your personal note space inside NebulaOS.
-            You can edit this text!
-            </p>
-
-            <p contenteditable="true">
-            Add your ideas, projects, and thoughts here.
+            <br><br>
+            Edit this text and write your ideas!
             </p>
         `
     },
 
+
     {
-        title: "Projects",
-        date: "07/24/2026",
-        content: `
-            <h2>Projects</h2>
+        title:"Reminders",
+        date:"07/24/2026",
+        content:`
+            <h2>Reminders</h2>
 
             <ul contenteditable="true">
-                <li>NebulaOS</li>
-                <li>3D Model Converter</li>
-                <li>Macropad</li>
-                <li>VR Projects</li>
+                <li>Add projects</li>
+                <li>Update NebulaOS</li>
+                <li>Learn more JavaScript</li>
             </ul>
         `
     },
 
+
     {
-        title: "Ideas",
-        date: "07/24/2026",
-        content: `
+        title:"Ideas",
+        date:"07/24/2026",
+        content:`
             <h2>Ideas</h2>
 
             <p contenteditable="true">
@@ -68,9 +66,46 @@ function updateTime(){
 
 }
 
+
 updateTime();
 
 setInterval(updateTime,1000);
+
+
+
+
+// ======================
+// Load Settings
+// ======================
+
+function loadSettings(){
+
+    let wallpaper =
+    localStorage.getItem("wallpaper");
+
+
+    let accent =
+    localStorage.getItem("accent");
+
+
+
+    if(wallpaper){
+
+        document.body.style.backgroundImage =
+        `url(${wallpaper})`;
+
+    }
+
+
+
+    if(accent){
+
+        document.documentElement.style
+        .setProperty("--accent",accent);
+
+    }
+
+}
 
 
 
@@ -82,36 +117,35 @@ setInterval(updateTime,1000);
 window.addEventListener("DOMContentLoaded",()=>{
 
 
-    let welcomeScreen = document.querySelector("#window");
-    let notesScreen = document.querySelector("#notes");
+    loadSettings();
+
+
+    let welcome =
+    document.querySelector("#window");
+
+
+    let notes =
+    document.querySelector("#notes");
+
+
+    let settings =
+    document.querySelector("#settings");
+
 
 
     initializeWindow("window");
+
     initializeWindow("notes");
 
-
-
-    // hide notes when starting
-
-    notesScreen.style.display = "none";
+    initializeWindow("settings");
 
 
 
-    // Center windows
+    centerWindow(welcome);
 
-    welcomeScreen.style.left =
-    (window.innerWidth - welcomeScreen.offsetWidth)/2 + "px";
+    centerWindow(notes);
 
-    welcomeScreen.style.top =
-    (window.innerHeight - welcomeScreen.offsetHeight)/2 + "px";
-
-
-    notesScreen.style.left =
-    (window.innerWidth - notesScreen.offsetWidth)/2 + "px";
-
-    notesScreen.style.top =
-    (window.innerHeight - notesScreen.offsetHeight)/2 + "px";
-
+    centerWindow(settings);
 
 
 
@@ -122,58 +156,78 @@ window.addEventListener("DOMContentLoaded",()=>{
 
 
 
-
     // ======================
-    // Welcome
+    // Welcome Window
     // ======================
 
 
-    document.querySelector("#welcomeclose").onclick = ()=>{
+    document.querySelector("#welcomeclose").onclick=()=>{
 
-        closeWindow(welcomeScreen);
+        closeWindow(welcome);
 
-        document.querySelector("#welcomeopen").style.display="block";
+        document.querySelector("#welcomeopen")
+        .style.display="block";
 
     };
 
 
 
-    document.querySelector("#welcomeopen").onclick = ()=>{
+    document.querySelector("#welcomeopen").onclick=()=>{
 
-        openWindow(welcomeScreen);
-
-    };
-
-
-
-
-
-
-    // ======================
-    // Notes Close
-    // ======================
-
-
-    document.querySelector("#notesclose").onclick = (e)=>{
-
-        e.stopPropagation();
-
-        closeWindow(notesScreen);
+        openWindow(welcome);
 
     };
 
 
 
+    // ======================
+    // Notes Window
+    // ======================
 
+
+    document.querySelector("#notesopen")
+    .onclick=()=>{
+
+        openWindow(notes);
+
+    };
+
+
+
+    document.querySelector("#notesclose")
+    .onclick=()=>{
+
+        closeWindow(notes);
+
+    };
 
 
 
     // ======================
-    // Desktop Icons
+    // Settings Window
     // ======================
 
 
-    document.querySelectorAll(".icon").forEach(icon=>{
+    document.querySelector("#settingsopen")
+    .onclick=()=>{
+
+        openWindow(settings);
+
+    };
+
+
+    document.querySelector("#settingsclose")
+    .onclick=()=>{
+
+        closeWindow(settings);
+
+    };
+        // ======================
+    // Icon Selection
+    // ======================
+
+    document.querySelectorAll(".icon")
+    .forEach(icon=>{
 
 
         icon.addEventListener("click",()=>{
@@ -188,17 +242,9 @@ window.addEventListener("DOMContentLoaded",()=>{
 
             icon.classList.add("selected");
 
+
             selectedIcon = icon;
 
-
-
-            if(icon.id === "notesopen"){
-
-
-                openWindow(notesScreen);
-
-
-            }
 
 
         });
@@ -208,9 +254,150 @@ window.addEventListener("DOMContentLoaded",()=>{
 
 
 
+
+
+    // ======================
+    // Wallpaper Settings
+    // ======================
+
+
+    document.querySelector("#wallpaper1")
+    .onclick=()=>{
+
+
+        let img =
+        "https://wallpaperaccess.com/full/234994.jpg";
+
+
+        document.body.style.backgroundImage =
+        `url(${img})`;
+
+
+        localStorage.setItem("wallpaper",img);
+
+
+    };
+
+
+
+
+
+    document.querySelector("#wallpaper2")
+    .onclick=()=>{
+
+
+        let img =
+        "https://wallpapers.com/images/hd/4k-universe-blue-galaxy-mmrwwhw8cy5lzxty.jpg";
+
+
+        document.body.style.backgroundImage =
+        `url(${img})`;
+
+
+        localStorage.setItem("wallpaper",img);
+
+
+    };
+
+
+
+
+
+
+    // ======================
+    // Accent Colors
+    // ======================
+
+
+    function changeAccent(color){
+
+
+        document.documentElement
+        .style.setProperty("--accent",color);
+
+
+        localStorage.setItem("accent",color);
+
+
+    }
+
+
+
+
+
+    document.querySelector("#blue")
+    .onclick=()=>{
+
+        changeAccent("#4da6ff");
+
+    };
+
+
+
+    document.querySelector("#purple")
+    .onclick=()=>{
+
+        changeAccent("#9b59ff");
+
+    };
+
+
+
+    document.querySelector("#green")
+    .onclick=()=>{
+
+        changeAccent("#35d05b");
+
+    };
+
+
+
+
+
+
+    // ======================
+    // Reset Settings
+    // ======================
+
+
+    document.querySelector("#resetSettings")
+    .onclick=()=>{
+
+
+        localStorage.clear();
+
+
+        location.reload();
+
+
+    };
+
+
+
 });
 
 
+
+
+
+
+// ======================
+// Center Windows
+// ======================
+
+
+function centerWindow(element){
+
+
+    element.style.left =
+    (window.innerWidth-element.offsetWidth)/2+"px";
+
+
+    element.style.top =
+    (window.innerHeight-element.offsetHeight)/2+"px";
+
+
+}
 
 
 
@@ -225,42 +412,47 @@ window.addEventListener("DOMContentLoaded",()=>{
 function createGalaxyMenu(){
 
 
-    let nav = document.querySelector("#noteNav");
+    let nav =
+    document.querySelector("#noteNav");
 
 
-    nav.innerHTML = "";
+    nav.innerHTML="";
+
 
 
     galaxyNotes.forEach((note,index)=>{
 
 
-        let button = document.createElement("div");
+        let card =
+        document.createElement("div");
 
 
-        button.className = "note-card";
+
+        card.className="note-card";
 
 
-        button.innerHTML = `
 
-            <b>${note.title}</b>
-
-            <br>
-
-            <small>${note.date}</small>
-
+        card.innerHTML=
+        `
+        <b>${note.title}</b>
+        <br>
+        <small>${note.date}</small>
         `;
 
 
 
-        button.onclick = ()=>{
+
+        card.onclick=()=>{
+
 
             showGalaxyNote(index);
+
 
         };
 
 
 
-        nav.appendChild(button);
+        nav.appendChild(card);
 
 
 
@@ -274,30 +466,28 @@ function createGalaxyMenu(){
 
 
 
-
 function showGalaxyNote(index){
 
 
-    let note = galaxyNotes[index];
+    let note =
+    galaxyNotes[index];
 
 
-    document.querySelector("#noteContent").innerHTML =
+
+    document.querySelector("#noteContent")
+    .innerHTML =
     note.content;
 
 
-    document.querySelector("#notesTitle").innerHTML =
+
+
+    document.querySelector("#notesTitle")
+    .innerHTML =
     "Galaxy Notes - " + note.title;
 
 
+
 }
-
-
-
-
-
-
-
-
 // ======================
 // Window System
 // ======================
@@ -306,16 +496,19 @@ function showGalaxyNote(index){
 function initializeWindow(id){
 
 
-    let element = document.querySelector("#"+id);
+    let element =
+    document.querySelector("#"+id);
+
 
 
     addWindowTapHandling(element);
 
+
     dragElement(element);
 
 
-}
 
+}
 
 
 
@@ -342,17 +535,22 @@ function addWindowTapHandling(element){
 
 
 
+
 function handleWindowTap(element){
 
 
     biggestIndex++;
 
 
-    element.style.zIndex = biggestIndex;
+    element.style.zIndex =
+    biggestIndex;
 
 
-    document.querySelector("#top").style.zIndex =
+
+    document.querySelector("#top")
+    .style.zIndex =
     biggestIndex + 1;
+
 
 
 }
@@ -364,10 +562,11 @@ function handleWindowTap(element){
 
 
 
+
 function openWindow(element){
 
 
-    element.style.display = "block";
+    element.style.display="block";
 
 
     handleWindowTap(element);
@@ -385,7 +584,7 @@ function openWindow(element){
 function closeWindow(element){
 
 
-    element.style.display = "none";
+    element.style.display="none";
 
 
 }
@@ -399,43 +598,11 @@ function closeWindow(element){
 
 
 // ======================
-// Dragging FIXED
+// Drag System
 // ======================
 
 
 function dragElement(element){
-
-
-    let pos1 = 0;
-    let pos2 = 0;
-    let pos3 = 0;
-    let pos4 = 0;
-
-
-    // Whether the mouse has moved far enough for this to count
-    // as an actual drag yet, rather than a click.
-
-    let dragging = false;
-
-
-    // Fixed reference point from the original mousedown, used
-    // only for the threshold check below (kept separate from
-    // pos3/pos4, which track frame-to-frame movement once a
-    // real drag is underway).
-
-    let downX = 0;
-    let downY = 0;
-
-
-    // If a mousedown starts a couple pixels off a small button
-    // (very easy to do with a real mouse/trackpad) and the code
-    // immediately grabs the window, the window shifts under the
-    // cursor and the browser never fires a "click" on mouseup,
-    // since the element the click began on and the element it
-    // ended on no longer line up. Waiting for real movement
-    // before treating it as a drag fixes that.
-
-    const DRAG_THRESHOLD = 6;
 
 
     let header =
@@ -443,7 +610,18 @@ function dragElement(element){
 
 
 
-    header.addEventListener("mousedown", dragMouseDown);
+    let pos1 = 0;
+
+    let pos2 = 0;
+
+    let pos3 = 0;
+
+    let pos4 = 0;
+
+
+
+    header.onmousedown = dragMouseDown;
+
 
 
 
@@ -451,29 +629,15 @@ function dragElement(element){
     function dragMouseDown(e){
 
 
-        // don't drag when clicking X
-
-        if(e.target.closest(".close-button")){
-
-            return;
-
-        }
-
-
-        dragging = false;
-
-        downX = e.clientX;
-
-        downY = e.clientY;
-
         pos3 = e.clientX;
 
         pos4 = e.clientY;
 
 
-        document.addEventListener("mousemove", moveElement);
 
-        document.addEventListener("mouseup", stopDrag);
+        document.onmouseup = closeDragElement;
+
+        document.onmousemove = elementDrag;
 
 
 
@@ -483,62 +647,31 @@ function dragElement(element){
 
 
 
-
-    function moveElement(e){
-
-
-        if(!dragging){
-
-
-            // Still within the click-tolerance zone — don't move
-
-            // the window yet, so a normal click can register.
-
-            if(Math.abs(e.clientX - downX) < DRAG_THRESHOLD &&
-               Math.abs(e.clientY - downY) < DRAG_THRESHOLD){
-
-                return;
-
-            }
-
-
-            dragging = true;
-
-            handleWindowTap(element);
-
-
-            // Start tracking movement fresh from this point, so
-
-            // crossing the threshold doesn't itself jump the
-
-            // window by the whole distance moved so far.
-
-            pos3 = e.clientX;
-
-            pos4 = e.clientY;
-
-            return;
-
-
-        }
+    function elementDrag(e){
 
 
         pos1 = pos3 - e.clientX;
 
         pos2 = pos4 - e.clientY;
 
+
+
         pos3 = e.clientX;
 
         pos4 = e.clientY;
 
 
 
+
+
         element.style.top =
-        element.offsetTop - pos2 + "px";
+        (element.offsetTop - pos2) + "px";
+
 
 
         element.style.left =
-        element.offsetLeft - pos1 + "px";
+        (element.offsetLeft - pos1) + "px";
+
 
 
     }
@@ -548,40 +681,90 @@ function dragElement(element){
 
 
 
-
-    function stopDrag(e){
-
-
-        document.removeEventListener("mousemove", moveElement);
-
-        document.removeEventListener("mouseup", stopDrag);
+    function closeDragElement(){
 
 
-        // If the window never actually moved (the press stayed
+        document.onmouseup = null;
 
-        // inside the click-tolerance zone) and the mouse came up
-
-        // over the close button, treat it as a click on that
-
-        // button. This covers the case where the press started a
-
-        // few px off the button — the browser won't always fire a
-
-        // native "click" there since the press and release didn't
-
-        // begin on the same element.
-
-        if(!dragging && e.target.closest(".close-button")){
-
-            e.target.closest(".close-button").click();
-
-        }
+        document.onmousemove = null;
 
 
-        dragging = false;
+    }
 
+
+
+}
+// ======================
+// Extra Safety Checks
+// ======================
+//
+// Prevent errors if an element is missing
+// ======================
+
+
+function safeClick(id, callback){
+
+
+    let element =
+    document.querySelector(id);
+
+
+
+    if(element){
+
+        element.onclick = callback;
 
     }
 
 
 }
+
+
+
+
+
+
+// ======================
+// Keep windows centered after resize
+// ======================
+
+
+window.addEventListener("resize",()=>{
+
+
+    let windows =
+    document.querySelectorAll(".window");
+
+
+
+    windows.forEach(win=>{
+
+
+        if(win.style.display !== "none"){
+
+
+            // keep inside screen
+
+
+            if(parseInt(win.style.left) < 0){
+
+                win.style.left="20px";
+
+            }
+
+
+            if(parseInt(win.style.top) < 55){
+
+                win.style.top="70px";
+
+            }
+
+
+        }
+
+
+    });
+
+
+
+});
