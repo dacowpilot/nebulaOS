@@ -11,6 +11,7 @@ NebulaOS is a futuristic nebula themed operating system that you can test in you
 * open/close buttons for windows
 * working clock/top bar
 * clickable app icons
+* apps are draggable
 
 # demo
 you can <strong>try out my project</strong> at https://dacowpilot.github.io/nebulaOS/  
