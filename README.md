@@ -3,9 +3,14 @@
 A styled nebula-themed operating system you can run in your browser.  
 
 # description
-NebulaOS is a futuristic nebula themed operating system that you can test in your browser. It features 3 desktop apps, the welcome screen, galaxy notes, and galaxy settings. the apps are interactive and you can close/open and move windows.  
+NebulaOS is a futuristic nebula themed operating system that you can test in your browser. This is a hackclub stardance project for the webOS mission where I make a operating system.  
 
-This is a hackclub stardance project for the webOS mission where I make a operating system.
+# Features
+* 3 windows
+* 2 functional apps
+* open/close buttons for windows
+* working clock/top bar
+* clickable app icons
 
 # demo
-you can <strong>try out my project</strong> at https://dacowpilot.github.io/nebulaOS/
+you can <strong>try out my project</strong> at https://dacowpilot.github.io/nebulaOS/  
