@@ -8,4 +8,4 @@ NebulaOS is a futuristic nebula themed operating system that you can test in you
 This is a hackclub stardance project for the webOS mission where I make a operating system.
 
 # demo
-you can try out my project at https://dacowpilot.github.io/nebulaOS/
+you can <strong>try out my project</strong> at https://dacowpilot.github.io/nebulaOS/
