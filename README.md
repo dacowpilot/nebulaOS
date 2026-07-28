@@ -1,2 +1,8 @@
-# futureOS
-a operating system
+# nebulaOS
+<img width="1255" height="705" alt="IMG_0576" src="https://github.com/user-attachments/assets/ef90a9a3-e0ed-4271-9e0a-8615ef08ba36" />  
+
+# description
+NebulaOS is a futuristic operating system that you can test in your browser. It features 3 desktop apps, the welcome screen, galaxy notes, and galaxy settings. the apps are interactive and you can close/open and move windows.  
+
+# demo
+you can try out my project at https://dacowpilot.github.io/nebulaOS/
