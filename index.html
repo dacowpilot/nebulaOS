@@ -14,10 +14,56 @@
 
 <body>
 
+    <div id="bootScreen">
 
-<div id="top" class="topbar">
+    <div class="boot-stars"></div>
+
+    <div class="boot-content">
+
+        <div class="boot-logo">
+            N
+        </div>
+
+        <h1>NebulaOS</h1>
+
+        <p id="bootMessage">
+            Initializing system...
+        </p>
+
+        <div class="boot-progress-track">
+
+            <div id="bootProgress"></div>
+
+        </div>
+
+        <p id="bootPercent">
+            0%
+        </p>
+
+        <small>
+            NebulaOS Version 2.0
+        </small>
+
+    </div>
+
+</div>
+
+    <div id="top" class="topbar">
 
     <p class="os-name">NebulaOS</p>
+
+    <div class="search-container">
+
+        <input
+            id="appSearch"
+            type="text"
+            placeholder="Search apps..."
+            autocomplete="off"
+        >
+
+        <div id="searchResults"></div>
+
+    </div>
 
     <button id="welcomeopen" class="open-button">
         NebulaOS
@@ -40,7 +86,7 @@
         <img src="https://cdn-icons-png.flaticon.com/512/11674/11674739.png">
 
         <p>
-            Galaxy Notes
+            Galaxy<br> Notes
         </p>
 
     </div>
@@ -49,15 +95,49 @@
 
     <div class="icon" id="settingsopen">
 
-        <img src="https://cdn-icons-png.flaticon.com/512/126/126472.png">
+        <img class="settingicon"src="https://cdn-icons-png.flaticon.com/512/126/126472.png">
 
         <p>
-            Galaxy Settings
+            Galaxy<br> Settings
         </p>
 
     </div>
 
+    <div class="icon" id="browseropen">
 
+    <img src="https://www.pngall.com/wp-content/uploads/4/World-Wide-Web-PNG-Free-Image.png">
+
+    <p>
+        Nebula<br>
+        Browser
+    </p>
+
+    </div>
+
+    <div class="icon" id="terminalopen">
+
+    <img src="https://cdn-icons-png.flaticon.com/512/906/906324.png">
+
+    <p>
+        Nebula<br>
+        Terminal
+    </p>
+
+</div>
+
+<div class="icon" id="gameopen">
+
+    <img src="https://thumbs.dreamstime.com/b/pixel-art-spaceship-isolated-black-background-perfect-retro-video-games-designs-sci-fi-projects-vector-illustration-401800654.jpg">
+        
+    
+
+    <p>
+        Galaxy<br>
+        Defender
+    </p>
+
+</div>
+</div>
 </div>
 
 
@@ -71,20 +151,30 @@
 
     <div id="windowheader" class="window-header">
 
-        <img class="drag-icon"
-        src="https://www.clker.com/cliparts/1/a/1/1/1367346425416353024free-grey-button-icons-cursor_drag_arrow-md.png">
+    <span class="window-title">
+        Nebula OS
+    </span>
 
+    <div class="window-buttons">
 
-        <span class="window-title">
-            NebulaOS
-        </span>
+        <button
+            id="welcomeminimize"
+            class="window-button minimize">
+        </button>
 
+        <button
+            id="welcomemaximize"
+            class="window-button maximize">
+        </button>
 
-        <img id="welcomeclose"
-        class="close-button"
-        src="https://tse4.mm.bing.net/th/id/OIP.a7EabfyyhxMvx8sEjjiQSwHaHa?r=0&rs=1&pid=ImgDetMain&o=7&rm=3">
+        <button
+            id="welcomeclose"
+            class="window-button close">
+        </button>
 
     </div>
+
+</div>
 
 
 
@@ -118,22 +208,30 @@
 
     <div id="notesheader" class="window-header">
 
+    <span id="notesTitle" class="window-title">
+        Galaxy Notes
+    </span>
 
-        <img class="drag-icon"
-        src="https://www.clker.com/cliparts/1/a/1/1/1367346425416353024free-grey-button-icons-cursor_drag_arrow-md.png">
+    <div class="window-buttons">
 
+        <button
+            id="notesminimize"
+            class="window-button minimize">
+        </button>
 
-        <span id="notesTitle" class="window-title">
-            Galaxy Notes
-        </span>
+        <button
+            id="notesmaximize"
+            class="window-button maximize">
+        </button>
 
-
-        <img id="notesclose"
-        class="close-button"
-        src="https://tse4.mm.bing.net/th/id/OIP.a7EabfyyhxMvx8sEjjiQSwHaHa?r=0&rs=1&pid=ImgDetMain&o=7&rm=3">
-
+        <button
+            id="notesclose"
+            class="window-button close">
+        </button>
 
     </div>
+
+</div>
 
 
 
@@ -172,22 +270,30 @@
 
     <div id="settingsheader" class="window-header">
 
+    <span class="window-title">
+        Galaxy Settings
+    </span>
 
-        <img class="drag-icon"
-        src="https://www.clker.com/cliparts/1/a/1/1/1367346425416353024free-grey-button-icons-cursor_drag_arrow-md.png">
+    <div class="window-buttons">
 
+        <button
+            id="settingsminimize"
+            class="window-button minimize">
+        </button>
 
-        <span class="window-title">
-            Galaxy Settings
-        </span>
+        <button
+            id="settingsmaximize"
+            class="window-button maximize">
+        </button>
 
-
-        <img id="settingsclose"
-        class="close-button"
-        src="https://tse4.mm.bing.net/th/id/OIP.a7EabfyyhxMvx8sEjjiQSwHaHa?r=0&rs=1&pid=ImgDetMain&o=7&rm=3">
-
+        <button
+            id="settingsclose"
+            class="window-button close">
+        </button>
 
     </div>
+
+</div>
 
 
 
@@ -248,9 +354,197 @@
 
 
 </div>
+<!-- Nebula Browser -->
+
+<div id="browser" class="window" style="display:none; width:900px; height:650px;">
+
+    <div id="browserheader" class="window-header">
+
+    <span class="window-title">
+        Nebula Browser
+    </span>
+
+    <div class="window-buttons">
+
+        <button
+            id="browserminimize"
+            class="window-button minimize">
+        </button>
+
+        <button
+            id="browsermaximize"
+            class="window-button maximize">
+        </button>
+
+        <button
+            id="browserclose"
+            class="window-button close">
+        </button>
+
+    </div>
+
+</div>
+
+    <div class="browser-toolbar">
+
+        <button id="back">&larr;</button>
+
+        <button id="forward">&rarr;</button>
+
+        <input
+        id="urlInput"
+        placeholder="https://example.com">
+
+        <button id="goButton">
+            Go
+        </button>
+
+    </div>
+
+    <iframe
+    id="browserFrame"
+    src="https://example.com">
+    </iframe>
+
+    <p>Note: not all websites work in iframe.</p>
+</div>
+
+<div id="terminal" class="window" style="display:none; width:700px; height:450px;">
+
+    <div class="window-header">
+
+        <span class="window-title">
+            Nebula Terminal
+        </span>
+
+        <div class="window-buttons">
+
+            <button id="terminalminimize" class="window-button minimize"></button>
+            <button id="terminalmaximize" class="window-button maximize"></button>
+            <button id="terminalclose" class="window-button close"></button>
+
+        </div>
+
+    </div>
+
+    <div class="terminal-body">
+
+    <div id="terminalOutput">
+
+Welcome to Nebula Terminal v1.0
+
+Type "help" to see available commands.
+
+    </div>
 
 
+<div class="terminal-input-line" onclick="document.getElementById('terminalPrompt').focus();">
 
+    <span class="terminal-user">
+        user@nebula:~$
+    </span>
+
+    <span
+    id="terminalPrompt"
+    class="prompt"
+    contenteditable="true"
+    onkeydown="if(event.key==='Enter'){event.preventDefault(); terminalCommand(event);}">
+</span>
+
+</div>
+
+</div>
+</div>
+
+<div
+    id="game"
+    class="window"
+    style="display:none; width:800px; height:600px;"
+>
+
+    <div class="window-header">
+
+        <span class="window-title">
+            Galaxy Defender
+        </span>
+
+        <div class="window-buttons">
+
+            <button
+                id="gameminimize"
+                class="window-button minimize">
+            </button>
+
+            <button
+                id="gamemaximize"
+                class="window-button maximize">
+            </button>
+
+            <button
+                id="gameclose"
+                class="window-button close">
+            </button>
+
+        </div>
+
+    </div>
+
+    <div class="game-body">
+
+        <div class="game-toolbar">
+
+            <span>
+                Score:
+                <strong id="gameScore">0</strong>
+            </span>
+
+            <span>
+                High Score:
+                <strong id="gameHighScore">0</strong>
+            </span>
+
+            <span>
+                Lives:
+                <strong id="gameLives">3</strong>
+            </span>
+
+            <button id="gameStartButton">
+                Start Game
+            </button>
+
+        </div>
+
+        <div class="game-canvas-wrapper">
+
+            <canvas
+                id="gameCanvas"
+                width="760"
+                height="480">
+            </canvas>
+
+            <div id="gameOverlay">
+
+                <h2>Galaxy Defender</h2>
+
+                <p>
+                    Move with A and D or the arrow keys.
+                </p>
+
+                <p>
+                    Press Space to shoot.
+                </p>
+
+                <button id="overlayStartButton">
+                    Launch
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
 
 </body>
 
